@@ -1,0 +1,198 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:alice",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Alice Example"
+    },
+    {
+      "id": "urn:example:object:vehicle-class-ordinary",
+      "type": "Object",
+      "objectKind": "vehicle-class",
+      "description": "Ordinary motor vehicles as defined by the licensing authority"
+    },
+    {
+      "id": "urn:example:authority:public-safety-commission",
+      "type": "Authority",
+      "name": "Prefectural Public Safety Commission",
+      "roles": ["grantor"],
+      "jurisdiction": "JP-13"
+    },
+    {
+      "id": "urn:example:source:licence-grant-2020-0117",
+      "type": "Source",
+      "sourceKind": "administrative-act",
+      "citation": "Road Traffic Act, Article 84 (grant of driver's licence)",
+      "reference": "urn:example:licence-register:record:2020-0117",
+      "authorityRef": "urn:example:authority:public-safety-commission",
+      "validFrom": "2020-01-17T00:00:00+09:00",
+      "validUntil": "2026-02-17T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:licence-register",
+      "type": "EvidenceSource",
+      "name": "Driver's Licence Register",
+      "operatorRef": "urn:example:authority:public-safety-commission"
+    },
+    {
+      "id": "urn:example:evidence:licence-record-check",
+      "type": "Evidence",
+      "evidenceType": "licence-record",
+      "evidenceSourceRef": "urn:example:evidence-source:licence-register",
+      "validUntil": "2026-02-17T00:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:licence-register:record:2020-0117"
+      }
+    },
+    {
+      "id": "urn:example:right:alice-driving-licence",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:alice",
+      "objectRef": "urn:example:object:vehicle-class-ordinary",
+      "sourceRefs": ["urn:example:source:licence-grant-2020-0117"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:drive-ordinary",
+          "type": "Action",
+          "name": "drive",
+          "description": "Drive an ordinary motor vehicle on public roads",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:licence-valid",
+              "type": "Eligibility",
+              "requirement": "The licence is within its validity period and not suspended or revoked.",
+              "requirementRef": "urn:example:requirement:licence-validity",
+              "response": {
+                "id": "urn:example:response:licence-valid-2026-07-01",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:public-safety-commission",
+                "issuedAt": "2026-07-01T08:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:licence-register:attestation:7c1"
+                },
+                "evidenceRefs": ["urn:example:evidence:licence-record-check"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:conditions-met",
+              "type": "Eligibility",
+              "requirement": "The licence condition requiring corrective lenses is satisfied.",
+              "requirementRef": "urn:example:requirement:licence-conditions",
+              "response": {
+                "id": "urn:example:response:conditions-met-2026-07-01",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:issuer:condition-attestation-service",
+                "issuedAt": "2026-07-01T08:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "signed-document",
+                  "reference": "urn:example:attestation:conditions:9f4"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:grant-2020-0117"]
+    },
+    {
+      "id": "urn:example:event:grant-2020-0117",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:alice-driving-licence",
+      "actorRef": "urn:example:authority:public-safety-commission",
+      "occurredAt": "2020-01-17T10:00:00+09:00",
+      "recordedAt": "2020-01-17T10:05:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:licence-register:record:2020-0117"
+      }
+    },
+    {
+      "id": "urn:example:event:exercise-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:drive-2026-07-01",
+      "actorRef": "urn:example:subject:alice",
+      "occurredAt": "2026-07-01T07:59:00+09:00"
+    },
+    {
+      "id": "urn:example:event:response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:licence-valid",
+      "actorRef": "urn:example:authority:public-safety-commission",
+      "occurredAt": "2026-07-01T08:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:licence-valid-2026-07-01", "value": true }
+    },
+    {
+      "id": "urn:example:event:response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:conditions-met",
+      "actorRef": "urn:example:issuer:condition-attestation-service",
+      "occurredAt": "2026-07-01T08:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:conditions-met-2026-07-01", "value": true }
+    },
+    {
+      "id": "urn:example:decision:drive-2026-07-01",
+      "type": "Decision",
+      "actionRef": "urn:example:action:drive-ordinary",
+      "rightRef": "urn:example:right:alice-driving-licence",
+      "responseRefs": [
+        "urn:example:response:licence-valid-2026-07-01",
+        "urn:example:response:conditions-met-2026-07-01"
+      ],
+      "requestRef": "urn:example:event:exercise-request-1",
+      "establishedAt": "2026-07-01T08:00:01+09:00"
+    },
+    {
+      "id": "urn:example:event:decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:drive-2026-07-01",
+      "occurredAt": "2026-07-01T08:00:01+09:00"
+    },
+    {
+      "id": "urn:example:exercise:drive-2026-07-01",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:alice-driving-licence",
+      "actionRef": "urn:example:action:drive-ordinary",
+      "subjectRef": "urn:example:subject:alice",
+      "decisionRef": "urn:example:decision:drive-2026-07-01",
+      "eventRefs": [
+        "urn:example:event:exercise-request-1",
+        "urn:example:event:exercise-start-1",
+        "urn:example:event:exercise-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:exercise-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:drive-2026-07-01",
+      "actorRef": "urn:example:subject:alice",
+      "occurredAt": "2026-07-01T08:05:00+09:00"
+    },
+    {
+      "id": "urn:example:event:exercise-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:drive-2026-07-01",
+      "actorRef": "urn:example:subject:alice",
+      "occurredAt": "2026-07-01T08:45:00+09:00"
+    }
+  ]
+}

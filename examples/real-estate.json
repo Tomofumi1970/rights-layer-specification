@@ -1,0 +1,296 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:hana",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Hana Example"
+    },
+    {
+      "id": "urn:example:object:parcel-215-3",
+      "type": "Object",
+      "objectKind": "land-parcel",
+      "description": "Land parcel 215-3, Example Ward",
+      "registryRef": "urn:example:land-registry:parcel:215-3"
+    },
+    {
+      "id": "urn:example:authority:land-registry-office",
+      "type": "Authority",
+      "name": "Land Registry Office",
+      "roles": ["registrar", "attester"],
+      "jurisdiction": "JP-13"
+    },
+    {
+      "id": "urn:example:authority:building-permission-office",
+      "type": "Authority",
+      "name": "Municipal Building Permission Office",
+      "roles": ["attester", "regulator"],
+      "jurisdiction": "JP-13"
+    },
+    {
+      "id": "urn:example:source:ownership-registration-2021-8804",
+      "type": "Source",
+      "sourceKind": "registration",
+      "citation": "Registration of transfer of ownership, land register entry 2021-8804",
+      "reference": "urn:example:land-registry:parcel:215-3:entry:2021-8804",
+      "authorityRef": "urn:example:authority:land-registry-office",
+      "validFrom": "2021-09-15T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:source:sale-contract-2021-07",
+      "type": "Source",
+      "sourceKind": "contract",
+      "citation": "Sale and purchase contract for parcel 215-3, dated 2021-07-30",
+      "agreementRef": {
+        "type": "AgreementReference",
+        "reference": "urn:example:agreement:sale-contract-parcel-215-3",
+        "agreementKind": "contract",
+        "partyRefs": [
+          "urn:example:subject:hana",
+          "urn:example:subject:previous-owner"
+        ]
+      },
+      "validFrom": "2021-07-30T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:land-registry",
+      "type": "EvidenceSource",
+      "name": "Land Registry",
+      "operatorRef": "urn:example:authority:land-registry-office"
+    },
+    {
+      "id": "urn:example:evidence-source:building-permission-register",
+      "type": "EvidenceSource",
+      "name": "Building Permission Register",
+      "operatorRef": "urn:example:authority:building-permission-office"
+    },
+    {
+      "id": "urn:example:evidence:registry-extract-215-3",
+      "type": "Evidence",
+      "evidenceType": "registry-extract",
+      "evidenceSourceRef": "urn:example:evidence-source:land-registry",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:land-registry:parcel:215-3"
+      }
+    },
+    {
+      "id": "urn:example:evidence:building-permission-bp-2026-1103",
+      "type": "Evidence",
+      "evidenceType": "permit-record",
+      "evidenceSourceRef": "urn:example:evidence-source:building-permission-register",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:building-permission-register:record:bp-2026-1103",
+        "description": "Building permission bp-2026-1103 for the dwelling project on parcel 215-3"
+      }
+    },
+    {
+      "id": "urn:example:right:hana-ownership-parcel-215-3",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:hana",
+      "objectRef": "urn:example:object:parcel-215-3",
+      "sourceRefs": [
+        "urn:example:source:ownership-registration-2021-8804",
+        "urn:example:source:sale-contract-2021-07"
+      ],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:use-parcel",
+          "type": "Action",
+          "name": "use",
+          "description": "Use and enjoy the land parcel",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:ownership-recorded-use",
+              "type": "Eligibility",
+              "requirement": "The subject is the currently registered owner of the parcel.",
+              "requirementRef": "urn:example:requirement:registered-ownership"
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:sell-parcel",
+          "type": "Action",
+          "name": "sell",
+          "description": "Transfer ownership of the parcel",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:ownership-recorded-sell",
+              "type": "Eligibility",
+              "requirement": "The subject is the currently registered owner of the parcel.",
+              "requirementRef": "urn:example:requirement:registered-ownership"
+            },
+            {
+              "id": "urn:example:eligibility:no-disposal-restriction",
+              "type": "Eligibility",
+              "requirement": "No registered restriction on disposal (e.g. provisional attachment) is in force against the parcel.",
+              "requirementRef": "urn:example:requirement:no-disposal-restriction"
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:lease-parcel",
+          "type": "Action",
+          "name": "lease",
+          "description": "Lease the parcel to another party",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:ownership-recorded-lease",
+              "type": "Eligibility",
+              "requirement": "The subject is the currently registered owner of the parcel.",
+              "requirementRef": "urn:example:requirement:registered-ownership"
+            },
+            {
+              "id": "urn:example:eligibility:no-lease-restriction",
+              "type": "Eligibility",
+              "requirement": "No registered restriction prohibiting leasing is in force against the parcel.",
+              "requirementRef": "urn:example:requirement:no-lease-restriction"
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:build-on-parcel",
+          "type": "Action",
+          "name": "build",
+          "description": "Construct a building on the parcel",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:building-permission-granted",
+              "type": "Eligibility",
+              "requirement": "Building permission has been granted for the specific project by the competent building permission office.",
+              "requirementRef": "urn:example:requirement:building-permission-per-project",
+              "response": {
+                "id": "urn:example:response:building-permission-2026-03-20",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:building-permission-office",
+                "issuedAt": "2026-03-20T09:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:building-permission-register:attestation:6c4"
+                },
+                "evidenceRefs": ["urn:example:evidence:building-permission-bp-2026-1103"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:zoning-compliance",
+              "type": "Eligibility",
+              "requirement": "The planned building complies with the zoning and use restrictions applicable to the parcel.",
+              "requirementRef": "urn:example:requirement:zoning-compliance",
+              "response": {
+                "id": "urn:example:response:zoning-compliance-2026-03-20",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:building-permission-office",
+                "issuedAt": "2026-03-20T09:05:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "signed-document",
+                  "reference": "urn:example:attestation:zoning:2d7"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:ownership-registered"]
+    },
+    {
+      "id": "urn:example:event:ownership-registered",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:hana-ownership-parcel-215-3",
+      "actorRef": "urn:example:authority:land-registry-office",
+      "occurredAt": "2021-09-15T13:00:00+09:00",
+      "recordedAt": "2021-09-15T13:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:land-registry:parcel:215-3:entry:2021-8804",
+        "description": "Verifiable against the Land Registry"
+      }
+    },
+    {
+      "id": "urn:example:event:build-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:build-2026-04",
+      "actorRef": "urn:example:subject:hana",
+      "occurredAt": "2026-02-10T10:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:building-permission-granted",
+      "actorRef": "urn:example:authority:building-permission-office",
+      "occurredAt": "2026-03-20T09:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:building-permission-2026-03-20", "value": true }
+    },
+    {
+      "id": "urn:example:event:build-response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:zoning-compliance",
+      "actorRef": "urn:example:authority:building-permission-office",
+      "occurredAt": "2026-03-20T09:05:00+09:00",
+      "data": { "responseRef": "urn:example:response:zoning-compliance-2026-03-20", "value": true }
+    },
+    {
+      "id": "urn:example:decision:build-2026-04",
+      "type": "Decision",
+      "actionRef": "urn:example:action:build-on-parcel",
+      "rightRef": "urn:example:right:hana-ownership-parcel-215-3",
+      "responseRefs": [
+        "urn:example:response:building-permission-2026-03-20",
+        "urn:example:response:zoning-compliance-2026-03-20"
+      ],
+      "requestRef": "urn:example:event:build-request-1",
+      "establishedAt": "2026-03-20T09:10:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:build-2026-04",
+      "occurredAt": "2026-03-20T09:10:00+09:00"
+    },
+    {
+      "id": "urn:example:exercise:build-2026-04",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:hana-ownership-parcel-215-3",
+      "actionRef": "urn:example:action:build-on-parcel",
+      "subjectRef": "urn:example:subject:hana",
+      "decisionRef": "urn:example:decision:build-2026-04",
+      "eventRefs": [
+        "urn:example:event:build-request-1",
+        "urn:example:event:build-start-1",
+        "urn:example:event:build-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:build-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:build-2026-04",
+      "actorRef": "urn:example:subject:hana",
+      "occurredAt": "2026-04-06T08:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:build-2026-04",
+      "actorRef": "urn:example:subject:hana",
+      "occurredAt": "2026-06-30T17:00:00+09:00"
+    }
+  ]
+}

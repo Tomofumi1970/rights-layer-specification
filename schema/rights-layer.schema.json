@@ -1,0 +1,873 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rights-layer.org/schema/v0/rights-layer.schema.json",
+  "title": "Rights Layer",
+  "description": "JSON Schema for Rights Layer expressions, draft v0.1.0. Vendor-, product-, implementation- and technology-neutral.",
+  "$comment": "The $id namespace is a draft placeholder until the project domain is finalized.",
+  "type": "object",
+  "$ref": "#/$defs/RightsExpression",
+  "$defs": {
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "Any URI. Rights Layer is identifier-scheme-neutral: https, urn, did, or any other scheme may be used."
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Profile-defined extension properties. Consumers must ignore unknown extensions."
+    },
+    "typedEntity": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uri"
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "RightsExpression": {
+      "type": "object",
+      "required": [
+        "type",
+        "specVersion",
+        "entities"
+      ],
+      "properties": {
+        "@context": {
+          "description": "Optional JSON-LD context reference.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "type": {
+          "const": "RightsExpression"
+        },
+        "specVersion": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+        },
+        "entities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Subject"
+              },
+              {
+                "$ref": "#/$defs/Object"
+              },
+              {
+                "$ref": "#/$defs/Source"
+              },
+              {
+                "$ref": "#/$defs/Right"
+              },
+              {
+                "$ref": "#/$defs/Action"
+              },
+              {
+                "$ref": "#/$defs/Eligibility"
+              },
+              {
+                "$ref": "#/$defs/Evidence"
+              },
+              {
+                "$ref": "#/$defs/EvidenceSource"
+              },
+              {
+                "$ref": "#/$defs/Authority"
+              },
+              {
+                "$ref": "#/$defs/Decision"
+              },
+              {
+                "$ref": "#/$defs/Exercise"
+              },
+              {
+                "$ref": "#/$defs/Event"
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "Subject": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "oneOf": [
+            {
+              "const": "Subject"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Subject"
+              }
+            }
+          ],
+          "description": "Must be or include \"Subject\". Additional profile types may be present."
+        },
+        "subjectKind": {
+          "type": "string",
+          "examples": [
+            "person",
+            "organization",
+            "legal-entity",
+            "public-body",
+            "system",
+            "software-agent",
+            "ai",
+            "robot",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "Object": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "objectKind": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "registryRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Object"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Object"
+              }
+            }
+          ],
+          "description": "Must be or include \"Object\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "Source": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "sourceKind": {
+          "type": "string",
+          "enum": [
+            "statute",
+            "contract",
+            "registration",
+            "judgment",
+            "administrative-act",
+            "inheritance",
+            "qualification",
+            "ordinance",
+            "other"
+          ]
+        },
+        "citation": {
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/uri"
+        },
+        "authorityRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "agreementRef": {
+          "$ref": "#/$defs/AgreementReference"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "validUntil": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Source"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Source"
+              }
+            }
+          ],
+          "description": "Must be or include \"Source\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "sourceKind"
+      ]
+    },
+    "Right": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "subjectRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "objectRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          },
+          "minItems": 1
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Action"
+              },
+              {
+                "$ref": "#/$defs/uri"
+              }
+            ]
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "suspended",
+            "revoked",
+            "expired"
+          ],
+          "$comment": "Informative derived state; normative state is the Event history."
+        },
+        "eventRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          }
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Right"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Right"
+              }
+            }
+          ],
+          "description": "Must be or include \"Right\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "subjectRef",
+        "sourceRefs",
+        "actions"
+      ]
+    },
+    "Action": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Action"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Action"
+              }
+            }
+          ],
+          "description": "Must be or include \"Action\". Additional profile types may be present."
+        },
+        "eligibilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Eligibility"
+          },
+          "description": "Zero or more Eligibilities (NR-2), each exactly one requirement."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name"
+      ]
+    },
+    "Eligibility": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "oneOf": [
+            {
+              "const": "Eligibility"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Eligibility"
+              }
+            }
+          ],
+          "description": "Must be or include \"Eligibility\". Additional profile types may be present."
+        },
+        "requirement": {
+          "type": "string",
+          "description": "Human-readable statement of exactly one requirement (NR-1). An Eligibility never bundles multiple requirements."
+        },
+        "requirementRef": {
+          "$ref": "#/$defs/uri",
+          "description": "Authoritative definition of the requirement in the governing institution. Evaluation is outside the layer."
+        },
+        "response": {
+          "$ref": "#/$defs/EligibilityResponse",
+          "description": "The at-most-one valid Eligibility Response (NR-3). Absent = unanswered (NR-8)."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "requirement"
+      ]
+    },
+    "Evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "evidenceType": {
+          "type": "string"
+        },
+        "evidenceSourceRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "proof": {
+          "$ref": "#/$defs/ProofReference"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "validUntil": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Evidence"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Evidence"
+              }
+            }
+          ],
+          "description": "Must be or include \"Evidence\". Additional profile types may be present."
+        },
+        "content": {
+          "type": "object",
+          "description": "Directly held evidence content (profile-defined shape). Direct holding and external reference are both allowed."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "evidenceType",
+        "evidenceSourceRef"
+      ]
+    },
+    "EvidenceSource": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "operatorRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "EvidenceSource"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "EvidenceSource"
+              }
+            }
+          ],
+          "description": "Must be or include \"EvidenceSource\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "Authority": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "examples": [
+              "grantor",
+              "attester",
+              "registrar",
+              "regulator"
+            ]
+          }
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Authority"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Authority"
+              }
+            }
+          ],
+          "description": "Must be or include \"Authority\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ]
+    },
+    "Decision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "oneOf": [
+            {
+              "const": "Decision"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Decision"
+              }
+            }
+          ],
+          "description": "Must be or include \"Decision\". Additional profile types may be present."
+        },
+        "actionRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "rightRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "responseRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          },
+          "description": "Exactly one Response per Eligibility of the Action, each with value true (NR-11). Empty when the Action has zero Eligibilities."
+        },
+        "requestRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "establishedBy": {
+          "$ref": "#/$defs/uri"
+        },
+        "establishedAt": {
+          "$ref": "#/$defs/dateTime"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "actionRef",
+        "responseRefs",
+        "establishedAt"
+      ],
+      "description": "Asserts establishment: exists only when every Eligibility of the Action has exactly one verifiable true Response (NR-11). There is no negative Decision, no result code, and no institutional effect (NR-12)."
+    },
+    "Exercise": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "rightRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "actionRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "subjectRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "decisionRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "eventRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          }
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Exercise"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Exercise"
+              }
+            }
+          ],
+          "description": "Must be or include \"Exercise\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "rightRef",
+        "actionRef",
+        "subjectRef",
+        "decisionRef"
+      ],
+      "description": "The fact that the Action was actually performed after its Decision was established (NR-13). Carries no automatic institutional effect."
+    },
+    "Event": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "examples": [
+            "RightGranted",
+            "RightRevoked",
+            "RightSuspended",
+            "RightReinstated",
+            "SourceChanged",
+            "ExerciseRequested",
+            "EligibilityResponseIssued",
+            "DecisionEstablished",
+            "ExerciseStarted",
+            "ExerciseEnded"
+          ]
+        },
+        "aboutRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "actorRef": {
+          "$ref": "#/$defs/uri"
+        },
+        "occurredAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "data": {
+          "type": "object"
+        },
+        "proof": {
+          "$ref": "#/$defs/ProofReference"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "const": "Event"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "Event"
+              }
+            }
+          ],
+          "description": "Must be or include \"Event\". Additional profile types may be present."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "eventType",
+        "aboutRef",
+        "occurredAt"
+      ]
+    },
+    "ProofReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ProofReference"
+        },
+        "proofKind": {
+          "type": "string",
+          "description": "Verification-mechanism label. No specific technology is assumed or required."
+        },
+        "reference": {
+          "$ref": "#/$defs/uri"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "reference"
+      ]
+    },
+    "AgreementReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "AgreementReference"
+        },
+        "reference": {
+          "$ref": "#/$defs/uri"
+        },
+        "agreementKind": {
+          "type": "string",
+          "examples": [
+            "contract",
+            "terms",
+            "treaty",
+            "policy",
+            "other"
+          ]
+        },
+        "partyRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "reference"
+      ]
+    },
+    "EligibilityResponse": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/typedEntity"
+        }
+      ],
+      "type": "object",
+      "description": "A single Boolean answer, presented from outside Rights Layer, for exactly one Eligibility. Must be verifiable in authenticity and integrity (NR-9); the mechanism is not constrained (NR-10).",
+      "properties": {
+        "type": {
+          "oneOf": [
+            {
+              "const": "EligibilityResponse"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "EligibilityResponse"
+              }
+            }
+          ],
+          "description": "Must be or include \"EligibilityResponse\". Additional profile types may be present."
+        },
+        "value": {
+          "type": "boolean",
+          "description": "true = the Eligibility is satisfied; false = not satisfied (NR-5..NR-7). No intermediate values exist (NR-8)."
+        },
+        "issuerRef": {
+          "$ref": "#/$defs/uri",
+          "description": "The identifiable issuer. The core does not restrict issuer kinds."
+        },
+        "issuedAt": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "proof": {
+          "$ref": "#/$defs/ProofReference",
+          "description": "Means of verifying authenticity and integrity."
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uri"
+          },
+          "description": "Optional supporting Evidence; auxiliary material, never the Response itself."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "value",
+        "issuerRef",
+        "issuedAt",
+        "proof"
+      ]
+    }
+  }
+}

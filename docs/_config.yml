@@ -1,0 +1,15 @@
+# GitHub Pages configuration (Pages source: /docs on the default branch)
+# Uses only GitHub-Pages-native features; no vendor-specific services.
+title: Rights Layer Specification
+description: >-
+  An open, neutral specification for expressing rights as a common
+  conceptual layer across society's institutions. Draft v0.1.0.
+theme: jekyll-theme-primer
+markdown: kramdown
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+# Mermaid diagrams are rendered by GitHub's Markdown viewer in the repository.
+# For the Pages site, a mermaid include can be added later if desired.

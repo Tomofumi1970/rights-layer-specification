@@ -1,0 +1,183 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:mori",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Mori Example"
+    },
+    {
+      "id": "urn:example:object:common-shares-examplecorp",
+      "type": "Object",
+      "objectKind": "share-class",
+      "description": "Common shares of an example stock company (1,000 shares held)",
+      "registryRef": "urn:example:shareholder-register:examplecorp"
+    },
+    {
+      "id": "urn:example:authority:examplecorp",
+      "type": "Authority",
+      "name": "An example stock company (issuer of the shares, keeper of the shareholder register)",
+      "roles": ["registrar", "attester"]
+    },
+    {
+      "id": "urn:example:source:shareholder-register-entry-2024-0038",
+      "type": "Source",
+      "sourceKind": "registration",
+      "citation": "Entry in the shareholder register, 1,000 common shares, entry 2024-0038",
+      "reference": "urn:example:shareholder-register:examplecorp:entry:2024-0038",
+      "authorityRef": "urn:example:authority:examplecorp",
+      "validFrom": "2024-06-01T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:shareholder-register",
+      "type": "EvidenceSource",
+      "name": "Shareholder Register",
+      "operatorRef": "urn:example:authority:examplecorp"
+    },
+    {
+      "id": "urn:example:evidence:register-extract-record-date",
+      "type": "Evidence",
+      "evidenceType": "registry-extract",
+      "evidenceSourceRef": "urn:example:evidence-source:shareholder-register",
+      "validFrom": "2026-03-31T00:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:shareholder-register:examplecorp:entry:2024-0038",
+        "description": "Extract showing the holding as of the record date 2026-03-31"
+      }
+    },
+    {
+      "id": "urn:example:right:mori-shareholder-rights",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:mori",
+      "objectRef": "urn:example:object:common-shares-examplecorp",
+      "sourceRefs": ["urn:example:source:shareholder-register-entry-2024-0038"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:vote",
+          "type": "Action",
+          "name": "vote",
+          "description": "Vote at a general meeting of shareholders",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:record-date-holding-vote",
+              "type": "Eligibility",
+              "requirement": "The subject is recorded in the shareholder register as holder of the shares on the record date fixed for the meeting.",
+              "requirementRef": "urn:example:requirement:record-date-holding",
+              "response": {
+                "id": "urn:example:response:record-date-holding-2026-06-20",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:examplecorp",
+                "issuedAt": "2026-06-20T09:31:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:shareholder-register:attestation:7e3"
+                },
+                "evidenceRefs": ["urn:example:evidence:register-extract-record-date"]
+              }
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:receive-dividend",
+          "type": "Action",
+          "name": "receive-dividend",
+          "description": "Receive dividends declared on the shares",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:record-date-holding-dividend",
+              "type": "Eligibility",
+              "requirement": "The subject is recorded in the shareholder register as holder of the shares on the dividend record date.",
+              "requirementRef": "urn:example:requirement:dividend-record-date-holding"
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:shares-registered"]
+    },
+    {
+      "id": "urn:example:event:shares-registered",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:mori-shareholder-rights",
+      "actorRef": "urn:example:authority:examplecorp",
+      "occurredAt": "2024-06-01T00:00:00+09:00",
+      "recordedAt": "2024-06-01T09:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:shareholder-register:examplecorp:entry:2024-0038",
+        "description": "Verifiable against the Shareholder Register"
+      }
+    },
+    {
+      "id": "urn:example:event:vote-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:vote-agm-2026",
+      "actorRef": "urn:example:subject:mori",
+      "occurredAt": "2026-06-20T09:30:00+09:00"
+    },
+    {
+      "id": "urn:example:event:vote-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:record-date-holding-vote",
+      "actorRef": "urn:example:authority:examplecorp",
+      "occurredAt": "2026-06-20T09:31:00+09:00",
+      "data": { "responseRef": "urn:example:response:record-date-holding-2026-06-20", "value": true }
+    },
+    {
+      "id": "urn:example:decision:vote-agm-2026",
+      "type": "Decision",
+      "actionRef": "urn:example:action:vote",
+      "rightRef": "urn:example:right:mori-shareholder-rights",
+      "responseRefs": ["urn:example:response:record-date-holding-2026-06-20"],
+      "requestRef": "urn:example:event:vote-request-1",
+      "establishedAt": "2026-06-20T09:32:00+09:00"
+    },
+    {
+      "id": "urn:example:event:vote-decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:vote-agm-2026",
+      "occurredAt": "2026-06-20T09:32:00+09:00"
+    },
+    {
+      "id": "urn:example:exercise:vote-agm-2026",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:mori-shareholder-rights",
+      "actionRef": "urn:example:action:vote",
+      "subjectRef": "urn:example:subject:mori",
+      "decisionRef": "urn:example:decision:vote-agm-2026",
+      "eventRefs": [
+        "urn:example:event:vote-request-1",
+        "urn:example:event:vote-start-1",
+        "urn:example:event:vote-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:vote-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:vote-agm-2026",
+      "actorRef": "urn:example:subject:mori",
+      "occurredAt": "2026-06-25T10:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:vote-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:vote-agm-2026",
+      "actorRef": "urn:example:subject:mori",
+      "occurredAt": "2026-06-25T10:05:00+09:00"
+    }
+  ]
+}

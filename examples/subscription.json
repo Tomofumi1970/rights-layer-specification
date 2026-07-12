@@ -1,0 +1,178 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:yuki",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Yuki Example"
+    },
+    {
+      "id": "urn:example:object:media-service-standard-plan",
+      "type": "Object",
+      "objectKind": "service",
+      "description": "Standard plan of an online media service"
+    },
+    {
+      "id": "urn:example:authority:example-service-provider",
+      "type": "Authority",
+      "name": "A service provider (contracting party with granting power under the terms of service)",
+      "roles": ["grantor", "attester"]
+    },
+    {
+      "id": "urn:example:source:subscription-agreement-sub-77120",
+      "type": "Source",
+      "sourceKind": "contract",
+      "citation": "Subscription agreement sub-77120 under the provider's terms of service, Section 2 (right to use the service)",
+      "reference": "urn:example:subscription-system:subscription:sub-77120",
+      "authorityRef": "urn:example:authority:example-service-provider",
+      "agreementRef": {
+        "type": "AgreementReference",
+        "reference": "urn:example:agreement:terms-of-service-v7",
+        "agreementKind": "terms",
+        "partyRefs": [
+          "urn:example:subject:yuki",
+          "urn:example:authority:example-service-provider"
+        ]
+      },
+      "validFrom": "2025-11-01T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:subscription-system",
+      "type": "EvidenceSource",
+      "name": "Provider's subscription management system",
+      "operatorRef": "urn:example:authority:example-service-provider"
+    },
+    {
+      "id": "urn:example:evidence:subscription-status-check",
+      "type": "Evidence",
+      "evidenceType": "attestation",
+      "evidenceSourceRef": "urn:example:evidence-source:subscription-system",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:subscription-system:subscription:sub-77120",
+        "description": "Subscription record sub-77120 in the provider's subscription management system"
+      }
+    },
+    {
+      "id": "urn:example:right:yuki-subscription",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:yuki",
+      "objectRef": "urn:example:object:media-service-standard-plan",
+      "sourceRefs": ["urn:example:source:subscription-agreement-sub-77120"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:use-service",
+          "type": "Action",
+          "name": "use-service",
+          "description": "Use the subscribed service within the scope of the plan",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:subscription-active",
+              "type": "Eligibility",
+              "requirement": "The subscription is active (not cancelled, expired, or suspended) at the time of use.",
+              "requirementRef": "urn:example:requirement:subscription-active",
+              "response": {
+                "id": "urn:example:response:subscription-active-2026-07-05",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:example-service-provider",
+                "issuedAt": "2026-07-05T20:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:subscription-system:attestation:c31"
+                },
+                "evidenceRefs": ["urn:example:evidence:subscription-status-check"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:payment-current",
+              "type": "Eligibility",
+              "requirement": "Payment for the current billing period has been made in accordance with the terms.",
+              "requirementRef": "urn:example:requirement:payment-current",
+              "response": {
+                "id": "urn:example:response:payment-current-2026-07-05",
+                "type": "EligibilityResponse",
+                "value": false,
+                "issuerRef": "urn:example:authority:example-service-provider",
+                "issuedAt": "2026-07-05T20:00:01+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:subscription-system:attestation:c32"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:cancel",
+          "type": "Action",
+          "name": "cancel",
+          "description": "Cancel the subscription",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:subscription-active-for-cancel",
+              "type": "Eligibility",
+              "requirement": "The subscription is active at the time cancellation is requested.",
+              "requirementRef": "urn:example:requirement:subscription-active"
+            },
+            {
+              "id": "urn:example:eligibility:cancellation-procedure-followed",
+              "type": "Eligibility",
+              "requirement": "Cancellation has been requested in the manner set out in the terms.",
+              "requirementRef": "urn:example:requirement:cancellation-procedure"
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:subscription-granted"]
+    },
+    {
+      "id": "urn:example:event:subscription-granted",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:yuki-subscription",
+      "actorRef": "urn:example:authority:example-service-provider",
+      "occurredAt": "2025-11-01T12:00:00+09:00",
+      "recordedAt": "2025-11-01T12:00:01+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:subscription-system:subscription:sub-77120",
+        "description": "Verifiable against the provider's subscription management system"
+      }
+    },
+    {
+      "id": "urn:example:event:use-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:action:use-service",
+      "actorRef": "urn:example:subject:yuki",
+      "occurredAt": "2026-07-05T19:59:00+09:00"
+    },
+    {
+      "id": "urn:example:event:use-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:subscription-active",
+      "actorRef": "urn:example:authority:example-service-provider",
+      "occurredAt": "2026-07-05T20:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:subscription-active-2026-07-05", "value": true }
+    },
+    {
+      "id": "urn:example:event:use-response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:payment-current",
+      "actorRef": "urn:example:authority:example-service-provider",
+      "occurredAt": "2026-07-05T20:00:01+09:00",
+      "data": { "responseRef": "urn:example:response:payment-current-2026-07-05", "value": false }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# CITATION.cff for the Rights Layer Specification.
+cff-version: 1.2.0
+message: "If you use or reference this specification, please cite it as below."
+type: dataset
+title: "Rights Layer Specification"
+version: 0.1.0-draft
+authors:
+  - name: "Rights Layer Project Contributors"
+repository-code: "https://github.com/Tomofumi1970/rights-layer-specification"
+license: CC-BY-4.0
+abstract: >-
+  An open, vendor-neutral, product-neutral, implementation-neutral, and
+  technology-neutral public standard for expressing rights across domains.
+keywords:
+  - rights
+  - specification
+  - open-standard
+  - conceptual-model

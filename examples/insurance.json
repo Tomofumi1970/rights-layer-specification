@@ -1,0 +1,254 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:ken",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Ken Example"
+    },
+    {
+      "id": "urn:example:object:policy-hh-20240301",
+      "type": "Object",
+      "objectKind": "policy",
+      "description": "Household property insurance policy no. HH-20240301",
+      "registryRef": "urn:example:policy-admin-system:policy:hh-20240301"
+    },
+    {
+      "id": "urn:example:authority:example-insurer",
+      "type": "Authority",
+      "name": "An insurer (contracting party with granting power under the policy)",
+      "roles": ["grantor", "attester"]
+    },
+    {
+      "id": "urn:example:issuer:insurer-claims-department",
+      "type": "Authority",
+      "name": "The insurer's claims department",
+      "roles": ["attester"]
+    },
+    {
+      "id": "urn:example:source:insurance-contract-hh-20240301",
+      "type": "Source",
+      "sourceKind": "contract",
+      "citation": "Household property insurance contract, benefit clause (Section 4)",
+      "reference": "urn:example:policy-admin-system:policy:hh-20240301",
+      "authorityRef": "urn:example:authority:example-insurer",
+      "agreementRef": {
+        "type": "AgreementReference",
+        "reference": "urn:example:agreement:insurance-contract-hh-20240301",
+        "agreementKind": "contract",
+        "partyRefs": [
+          "urn:example:subject:ken",
+          "urn:example:authority:example-insurer"
+        ]
+      },
+      "validFrom": "2024-03-01T00:00:00+09:00",
+      "validUntil": "2029-03-01T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:policy-admin-system",
+      "type": "EvidenceSource",
+      "name": "Insurer's policy administration system",
+      "operatorRef": "urn:example:authority:example-insurer"
+    },
+    {
+      "id": "urn:example:evidence:insured-event-report",
+      "type": "Evidence",
+      "evidenceType": "document",
+      "evidenceSourceRef": "urn:example:evidence-source:policy-admin-system",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "paper-record",
+        "reference": "urn:example:policy-admin-system:claim-file:cl-2026-0142",
+        "description": "Damage report and supporting documents in the claim file"
+      }
+    },
+    {
+      "id": "urn:example:evidence:premium-payment-status",
+      "type": "Evidence",
+      "evidenceType": "attestation",
+      "evidenceSourceRef": "urn:example:evidence-source:policy-admin-system",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:policy-admin-system:policy:hh-20240301"
+      }
+    },
+    {
+      "id": "urn:example:right:ken-policyholder-right",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:ken",
+      "objectRef": "urn:example:object:policy-hh-20240301",
+      "sourceRefs": ["urn:example:source:insurance-contract-hh-20240301"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:claim-benefit",
+          "type": "Action",
+          "name": "claim-benefit",
+          "description": "Claim the insurance benefit under the policy",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:insured-event-occurred",
+              "type": "Eligibility",
+              "requirement": "An insured event as defined in the policy has occurred within the coverage period.",
+              "requirementRef": "urn:example:requirement:insured-event",
+              "response": {
+                "id": "urn:example:response:insured-event-2026-06-01",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:issuer:insurer-claims-department",
+                "issuedAt": "2026-06-01T16:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "signed-document",
+                  "reference": "urn:example:attestation:insured-event:3e5"
+                },
+                "evidenceRefs": ["urn:example:evidence:insured-event-report"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:premiums-paid",
+              "type": "Eligibility",
+              "requirement": "Premiums are paid up to date at the time of the insured event.",
+              "requirementRef": "urn:example:requirement:premiums-up-to-date",
+              "response": {
+                "id": "urn:example:response:premiums-paid-2026-05-21",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:example-insurer",
+                "issuedAt": "2026-05-21T10:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:policy-admin-system:attestation:8a1"
+                },
+                "evidenceRefs": ["urn:example:evidence:premium-payment-status"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:within-claim-period",
+              "type": "Eligibility",
+              "requirement": "The claim has been filed within the claim period stipulated by the policy.",
+              "requirementRef": "urn:example:requirement:claim-period",
+              "response": {
+                "id": "urn:example:response:within-claim-period-2026-05-21",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:issuer:insurer-claims-department",
+                "issuedAt": "2026-05-21T10:05:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:policy-admin-system:attestation:8a2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:policy-right-granted"]
+    },
+    {
+      "id": "urn:example:event:policy-right-granted",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:ken-policyholder-right",
+      "actorRef": "urn:example:authority:example-insurer",
+      "occurredAt": "2024-03-01T00:00:00+09:00",
+      "recordedAt": "2024-03-01T10:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:policy-admin-system:policy:hh-20240301",
+        "description": "Verifiable against the insurer's policy administration system"
+      }
+    },
+    {
+      "id": "urn:example:event:claim-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:claim-2026-05-20",
+      "actorRef": "urn:example:subject:ken",
+      "occurredAt": "2026-05-20T11:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:claim-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:premiums-paid",
+      "actorRef": "urn:example:authority:example-insurer",
+      "occurredAt": "2026-05-21T10:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:premiums-paid-2026-05-21", "value": true }
+    },
+    {
+      "id": "urn:example:event:claim-response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:within-claim-period",
+      "actorRef": "urn:example:issuer:insurer-claims-department",
+      "occurredAt": "2026-05-21T10:05:00+09:00",
+      "data": { "responseRef": "urn:example:response:within-claim-period-2026-05-21", "value": true }
+    },
+    {
+      "id": "urn:example:event:claim-response-issued-3",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:insured-event-occurred",
+      "actorRef": "urn:example:issuer:insurer-claims-department",
+      "occurredAt": "2026-06-01T16:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:insured-event-2026-06-01", "value": true }
+    },
+    {
+      "id": "urn:example:decision:claim-2026-05-20",
+      "type": "Decision",
+      "actionRef": "urn:example:action:claim-benefit",
+      "rightRef": "urn:example:right:ken-policyholder-right",
+      "responseRefs": [
+        "urn:example:response:insured-event-2026-06-01",
+        "urn:example:response:premiums-paid-2026-05-21",
+        "urn:example:response:within-claim-period-2026-05-21"
+      ],
+      "requestRef": "urn:example:event:claim-request-1",
+      "establishedAt": "2026-06-02T15:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:claim-decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:claim-2026-05-20",
+      "occurredAt": "2026-06-02T15:00:00+09:00"
+    },
+    {
+      "id": "urn:example:exercise:claim-2026-05-20",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:ken-policyholder-right",
+      "actionRef": "urn:example:action:claim-benefit",
+      "subjectRef": "urn:example:subject:ken",
+      "decisionRef": "urn:example:decision:claim-2026-05-20",
+      "eventRefs": [
+        "urn:example:event:claim-request-1",
+        "urn:example:event:claim-start-1",
+        "urn:example:event:claim-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:claim-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:claim-2026-05-20",
+      "actorRef": "urn:example:subject:ken",
+      "occurredAt": "2026-06-03T09:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:claim-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:claim-2026-05-20",
+      "actorRef": "urn:example:subject:ken",
+      "occurredAt": "2026-06-05T14:00:00+09:00"
+    }
+  ]
+}

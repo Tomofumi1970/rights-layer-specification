@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python tooling (validation helpers)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node tooling
+node_modules/
+
+# Jekyll (GitHub Pages local preview)
+docs/_site/
+docs/.jekyll-cache/

@@ -1,0 +1,244 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:kenzo-construction",
+      "type": "Subject",
+      "subjectKind": "organization",
+      "name": "Kenzo Construction Example Co."
+    },
+    {
+      "id": "urn:example:object:general-building-works",
+      "type": "Object",
+      "objectKind": "activity-category",
+      "description": "General building works as classified by the construction business licensing regime"
+    },
+    {
+      "id": "urn:example:authority:construction-licensing-agency",
+      "type": "Authority",
+      "name": "Construction Business Licensing Agency",
+      "roles": ["grantor", "regulator"],
+      "jurisdiction": "JP"
+    },
+    {
+      "id": "urn:example:authority:building-permission-office",
+      "type": "Authority",
+      "name": "Municipal Building Permission Office",
+      "roles": ["attester", "regulator"],
+      "jurisdiction": "JP-13"
+    },
+    {
+      "id": "urn:example:source:construction-business-licence-2023-0455",
+      "type": "Source",
+      "sourceKind": "administrative-act",
+      "citation": "Construction Business Act, Article 3 (construction business licence, general building works class)",
+      "reference": "urn:example:construction-licence-register:record:2023-0455",
+      "authorityRef": "urn:example:authority:construction-licensing-agency",
+      "validFrom": "2023-04-01T00:00:00+09:00",
+      "validUntil": "2028-03-31T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:construction-licence-register",
+      "type": "EvidenceSource",
+      "name": "Construction Business Licence Register",
+      "operatorRef": "urn:example:authority:construction-licensing-agency"
+    },
+    {
+      "id": "urn:example:evidence-source:building-permission-register",
+      "type": "EvidenceSource",
+      "name": "Building Permission Register",
+      "operatorRef": "urn:example:authority:building-permission-office"
+    },
+    {
+      "id": "urn:example:evidence:construction-licence-check",
+      "type": "Evidence",
+      "evidenceType": "licence-record",
+      "evidenceSourceRef": "urn:example:evidence-source:construction-licence-register",
+      "validUntil": "2028-03-31T00:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:construction-licence-register:record:2023-0455"
+      }
+    },
+    {
+      "id": "urn:example:evidence:building-permission-bp-2026-0233",
+      "type": "Evidence",
+      "evidenceType": "permit-record",
+      "evidenceSourceRef": "urn:example:evidence-source:building-permission-register",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:building-permission-register:record:bp-2026-0233",
+        "description": "Building permission bp-2026-0233 for the office building project"
+      }
+    },
+    {
+      "id": "urn:example:right:kenzo-construction-business",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:kenzo-construction",
+      "objectRef": "urn:example:object:general-building-works",
+      "sourceRefs": ["urn:example:source:construction-business-licence-2023-0455"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:contract-construction-work",
+          "type": "Action",
+          "name": "contract-construction-work",
+          "description": "Enter into contracts to carry out construction work",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:licence-class-covers-work",
+              "type": "Eligibility",
+              "requirement": "The licence class covers the category and contract size of the work being contracted.",
+              "requirementRef": "urn:example:requirement:licence-class-coverage"
+            },
+            {
+              "id": "urn:example:eligibility:business-licence-in-force",
+              "type": "Eligibility",
+              "requirement": "The construction business licence is within its validity period and not suspended or revoked.",
+              "requirementRef": "urn:example:requirement:business-licence-in-force"
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:build",
+          "type": "Action",
+          "name": "build",
+          "description": "Carry out building work on a specific project",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:building-permission-for-project",
+              "type": "Eligibility",
+              "requirement": "Building permission has been granted for the specific project by the competent building permission office.",
+              "requirementRef": "urn:example:requirement:building-permission-per-project",
+              "response": {
+                "id": "urn:example:response:building-permission-2026-03-02",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:building-permission-office",
+                "issuedAt": "2026-03-02T10:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:building-permission-register:attestation:5d8"
+                },
+                "evidenceRefs": ["urn:example:evidence:building-permission-bp-2026-0233"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:site-supervisor-assigned",
+              "type": "Eligibility",
+              "requirement": "A qualified site supervisor is assigned to the project for the duration of the work.",
+              "requirementRef": "urn:example:requirement:site-supervisor-assignment",
+              "response": {
+                "id": "urn:example:response:site-supervisor-2026-03-03",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:issuer:site-supervision-attestation-service",
+                "issuedAt": "2026-03-03T09:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "signed-document",
+                  "reference": "urn:example:attestation:site-supervisor:1b9"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:construction-licence-granted"]
+    },
+    {
+      "id": "urn:example:event:construction-licence-granted",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:kenzo-construction-business",
+      "actorRef": "urn:example:authority:construction-licensing-agency",
+      "occurredAt": "2023-04-01T09:00:00+09:00",
+      "recordedAt": "2023-04-01T09:30:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:construction-licence-register:record:2023-0455",
+        "description": "Verifiable against the Construction Business Licence Register"
+      }
+    },
+    {
+      "id": "urn:example:event:build-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:build-2026-03",
+      "actorRef": "urn:example:subject:kenzo-construction",
+      "occurredAt": "2026-02-25T10:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:building-permission-for-project",
+      "actorRef": "urn:example:authority:building-permission-office",
+      "occurredAt": "2026-03-02T10:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:building-permission-2026-03-02", "value": true }
+    },
+    {
+      "id": "urn:example:event:build-response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:site-supervisor-assigned",
+      "actorRef": "urn:example:issuer:site-supervision-attestation-service",
+      "occurredAt": "2026-03-03T09:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:site-supervisor-2026-03-03", "value": true }
+    },
+    {
+      "id": "urn:example:decision:build-2026-03",
+      "type": "Decision",
+      "actionRef": "urn:example:action:build",
+      "rightRef": "urn:example:right:kenzo-construction-business",
+      "responseRefs": [
+        "urn:example:response:building-permission-2026-03-02",
+        "urn:example:response:site-supervisor-2026-03-03"
+      ],
+      "requestRef": "urn:example:event:build-request-1",
+      "establishedAt": "2026-03-03T09:05:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:build-2026-03",
+      "occurredAt": "2026-03-03T09:05:00+09:00"
+    },
+    {
+      "id": "urn:example:exercise:build-2026-03",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:kenzo-construction-business",
+      "actionRef": "urn:example:action:build",
+      "subjectRef": "urn:example:subject:kenzo-construction",
+      "decisionRef": "urn:example:decision:build-2026-03",
+      "eventRefs": [
+        "urn:example:event:build-request-1",
+        "urn:example:event:build-start-1",
+        "urn:example:event:build-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:build-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:build-2026-03",
+      "actorRef": "urn:example:subject:kenzo-construction",
+      "occurredAt": "2026-03-09T08:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:build-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:build-2026-03",
+      "actorRef": "urn:example:subject:kenzo-construction",
+      "occurredAt": "2026-06-30T17:00:00+09:00"
+    }
+  ]
+}

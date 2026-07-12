@@ -1,0 +1,272 @@
+{
+  "@context": "https://rights-layer.org/ns/v0",
+  "type": "RightsExpression",
+  "specVersion": "0.1.0",
+  "entities": [
+    {
+      "id": "urn:example:subject:dr-sato",
+      "type": "Subject",
+      "subjectKind": "person",
+      "name": "Dr. Sato Example"
+    },
+    {
+      "id": "urn:example:object:medical-practice",
+      "type": "Object",
+      "objectKind": "activity-category",
+      "description": "The practice of medicine as defined by the governing medical practice statute"
+    },
+    {
+      "id": "urn:example:authority:medical-licensing-authority",
+      "type": "Authority",
+      "name": "National Medical Licensing Authority",
+      "roles": ["grantor", "registrar"],
+      "jurisdiction": "JP"
+    },
+    {
+      "id": "urn:example:authority:surgical-facility-credentials-committee",
+      "type": "Authority",
+      "name": "Credentials Committee of an accredited surgical facility",
+      "roles": ["attester"],
+      "jurisdiction": "JP-13"
+    },
+    {
+      "id": "urn:example:authority:specialty-certification-body",
+      "type": "Authority",
+      "name": "Specialty Certification Body",
+      "roles": ["attester"],
+      "jurisdiction": "JP"
+    },
+    {
+      "id": "urn:example:source:physician-licence-2012-4402",
+      "type": "Source",
+      "sourceKind": "qualification",
+      "citation": "Medical Practitioners Act, Article 2 (national physician licence)",
+      "reference": "urn:example:medical-licence-register:record:2012-4402",
+      "authorityRef": "urn:example:authority:medical-licensing-authority",
+      "validFrom": "2012-04-01T00:00:00+09:00"
+    },
+    {
+      "id": "urn:example:evidence-source:medical-licence-register",
+      "type": "EvidenceSource",
+      "name": "Medical Licence Register",
+      "operatorRef": "urn:example:authority:medical-licensing-authority"
+    },
+    {
+      "id": "urn:example:evidence-source:specialty-certification-register",
+      "type": "EvidenceSource",
+      "name": "Specialty Certification Register",
+      "operatorRef": "urn:example:authority:specialty-certification-body"
+    },
+    {
+      "id": "urn:example:evidence:licence-record-check-sato",
+      "type": "Evidence",
+      "evidenceType": "licence-record",
+      "evidenceSourceRef": "urn:example:evidence-source:medical-licence-register",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:medical-licence-register:record:2012-4402"
+      }
+    },
+    {
+      "id": "urn:example:evidence:specialty-certificate-sato",
+      "type": "Evidence",
+      "evidenceType": "certificate",
+      "evidenceSourceRef": "urn:example:evidence-source:specialty-certification-register",
+      "validUntil": "2028-03-31T00:00:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:specialty-certification-register:record:gs-8891"
+      }
+    },
+    {
+      "id": "urn:example:right:sato-medical-practice",
+      "type": "Right",
+      "subjectRef": "urn:example:subject:dr-sato",
+      "objectRef": "urn:example:object:medical-practice",
+      "sourceRefs": ["urn:example:source:physician-licence-2012-4402"],
+      "status": "active",
+      "actions": [
+        {
+          "id": "urn:example:action:examine",
+          "type": "Action",
+          "name": "examine",
+          "description": "Examine and diagnose patients",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:licence-in-good-standing",
+              "type": "Eligibility",
+              "requirement": "The physician licence is in force and not suspended or revoked.",
+              "requirementRef": "urn:example:requirement:physician-licence-in-force"
+            }
+          ]
+        },
+        {
+          "id": "urn:example:action:operate",
+          "type": "Action",
+          "name": "operate",
+          "description": "Perform surgical procedures",
+          "eligibilities": [
+            {
+              "id": "urn:example:eligibility:licence-in-good-standing-for-surgery",
+              "type": "Eligibility",
+              "requirement": "The physician licence is in force and not suspended or revoked.",
+              "requirementRef": "urn:example:requirement:physician-licence-in-force",
+              "response": {
+                "id": "urn:example:response:licence-in-force-2026-06-11",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:medical-licensing-authority",
+                "issuedAt": "2026-06-11T09:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:medical-licence-register:attestation:4a7"
+                },
+                "evidenceRefs": ["urn:example:evidence:licence-record-check-sato"]
+              }
+            },
+            {
+              "id": "urn:example:eligibility:accredited-facility",
+              "type": "Eligibility",
+              "requirement": "The procedure takes place at a facility equipped and accredited for the category of surgery.",
+              "requirementRef": "urn:example:requirement:accredited-surgical-facility",
+              "response": {
+                "id": "urn:example:response:accredited-facility-2026-06-12",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:surgical-facility-credentials-committee",
+                "issuedAt": "2026-06-12T09:30:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "signed-document",
+                  "reference": "urn:example:attestation:facility-accreditation:2f6"
+                }
+              }
+            },
+            {
+              "id": "urn:example:eligibility:specialty-credential",
+              "type": "Eligibility",
+              "requirement": "The physician holds a specialty credential covering the category of the procedure.",
+              "requirementRef": "urn:example:requirement:specialty-credential",
+              "response": {
+                "id": "urn:example:response:specialty-credential-2026-06-11",
+                "type": "EligibilityResponse",
+                "value": true,
+                "issuerRef": "urn:example:authority:specialty-certification-body",
+                "issuedAt": "2026-06-11T15:00:00+09:00",
+                "proof": {
+                  "type": "ProofReference",
+                  "proofKind": "registry-lookup",
+                  "reference": "urn:example:specialty-certification-register:attestation:9c2"
+                },
+                "evidenceRefs": ["urn:example:evidence:specialty-certificate-sato"]
+              }
+            }
+          ]
+        }
+      ],
+      "eventRefs": ["urn:example:event:physician-licence-granted"]
+    },
+    {
+      "id": "urn:example:event:physician-licence-granted",
+      "type": "Event",
+      "eventType": "RightGranted",
+      "aboutRef": "urn:example:right:sato-medical-practice",
+      "actorRef": "urn:example:authority:medical-licensing-authority",
+      "occurredAt": "2012-04-01T09:00:00+09:00",
+      "recordedAt": "2012-04-01T09:10:00+09:00",
+      "proof": {
+        "type": "ProofReference",
+        "proofKind": "registry-lookup",
+        "reference": "urn:example:medical-licence-register:record:2012-4402",
+        "description": "Verifiable against the Medical Licence Register"
+      }
+    },
+    {
+      "id": "urn:example:event:operate-request-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseRequested",
+      "aboutRef": "urn:example:exercise:operate-2026-06-15",
+      "actorRef": "urn:example:subject:dr-sato",
+      "occurredAt": "2026-06-10T14:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:operate-response-issued-1",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:licence-in-good-standing-for-surgery",
+      "actorRef": "urn:example:authority:medical-licensing-authority",
+      "occurredAt": "2026-06-11T09:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:licence-in-force-2026-06-11", "value": true }
+    },
+    {
+      "id": "urn:example:event:operate-response-issued-2",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:specialty-credential",
+      "actorRef": "urn:example:authority:specialty-certification-body",
+      "occurredAt": "2026-06-11T15:00:00+09:00",
+      "data": { "responseRef": "urn:example:response:specialty-credential-2026-06-11", "value": true }
+    },
+    {
+      "id": "urn:example:event:operate-response-issued-3",
+      "type": "Event",
+      "eventType": "EligibilityResponseIssued",
+      "aboutRef": "urn:example:eligibility:accredited-facility",
+      "actorRef": "urn:example:authority:surgical-facility-credentials-committee",
+      "occurredAt": "2026-06-12T09:30:00+09:00",
+      "data": { "responseRef": "urn:example:response:accredited-facility-2026-06-12", "value": true }
+    },
+    {
+      "id": "urn:example:decision:operate-2026-06-15",
+      "type": "Decision",
+      "actionRef": "urn:example:action:operate",
+      "rightRef": "urn:example:right:sato-medical-practice",
+      "responseRefs": [
+        "urn:example:response:licence-in-force-2026-06-11",
+        "urn:example:response:accredited-facility-2026-06-12",
+        "urn:example:response:specialty-credential-2026-06-11"
+      ],
+      "requestRef": "urn:example:event:operate-request-1",
+      "establishedAt": "2026-06-12T10:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:operate-decision-established-1",
+      "type": "Event",
+      "eventType": "DecisionEstablished",
+      "aboutRef": "urn:example:decision:operate-2026-06-15",
+      "occurredAt": "2026-06-12T10:00:00+09:00"
+    },
+    {
+      "id": "urn:example:exercise:operate-2026-06-15",
+      "type": "Exercise",
+      "rightRef": "urn:example:right:sato-medical-practice",
+      "actionRef": "urn:example:action:operate",
+      "subjectRef": "urn:example:subject:dr-sato",
+      "decisionRef": "urn:example:decision:operate-2026-06-15",
+      "eventRefs": [
+        "urn:example:event:operate-request-1",
+        "urn:example:event:operate-start-1",
+        "urn:example:event:operate-end-1"
+      ]
+    },
+    {
+      "id": "urn:example:event:operate-start-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseStarted",
+      "aboutRef": "urn:example:exercise:operate-2026-06-15",
+      "actorRef": "urn:example:subject:dr-sato",
+      "occurredAt": "2026-06-15T09:00:00+09:00"
+    },
+    {
+      "id": "urn:example:event:operate-end-1",
+      "type": ["Event", "ExerciseEvent"],
+      "eventType": "ExerciseEnded",
+      "aboutRef": "urn:example:exercise:operate-2026-06-15",
+      "actorRef": "urn:example:subject:dr-sato",
+      "occurredAt": "2026-06-15T12:30:00+09:00"
+    }
+  ]
+}
