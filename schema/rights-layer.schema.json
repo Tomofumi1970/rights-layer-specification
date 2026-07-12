@@ -3,7 +3,7 @@
   "$id": "https://rights-layer.org/schema/v0/rights-layer.schema.json",
   "title": "Rights Layer",
   "description": "JSON Schema for Rights Layer expressions, draft v0.1.0. Vendor-, product-, implementation- and technology-neutral.",
-  "$comment": "The $id namespace is a draft placeholder until the project domain is finalized.",
+  "$comment": "The $id namespace is served under the project domain rights-layer.org.",
   "type": "object",
   "$ref": "#/$defs/RightsExpression",
   "$defs": {

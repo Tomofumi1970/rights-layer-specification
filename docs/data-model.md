@@ -320,8 +320,8 @@ A Rights Layer document is a JSON object with:
 ```
 
 `@context` is OPTIONAL and only needed for JSON-LD processing. Plain-JSON
-consumers MAY ignore it. The namespace URI is a draft placeholder until the
-project domain is finalized.
+consumers MAY ignore it. The namespace URI is served under the project
+domain `rights-layer.org`.
 
 An Action with answered Eligibilities looks like this (informative):
 

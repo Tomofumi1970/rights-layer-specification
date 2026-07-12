@@ -93,8 +93,8 @@ The same model expresses: [driving licences](docs/use-cases/driving-licence.md),
 
 ## Status and license
 
-This is a **draft**. The namespace URI `https://rights-layer.org/ns/v0` is a
-placeholder until the project domain is finalized.
+This is a **draft**. The project domain is `rights-layer.org`, and the
+namespace URI `https://rights-layer.org/ns/v0` is final.
 
 The specification text is licensed under **CC BY 4.0**; the JSON Schema,
 JSON-LD context, and examples are dedicated to the public domain under

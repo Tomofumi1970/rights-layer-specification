@@ -59,10 +59,13 @@ deliberately kept open; see [GOVERNANCE.md](GOVERNANCE.md).
 Tracked across phases; each will be resolved via issues and, where
 normative, RFCs:
 
-1. **Final license.** Not yet decided; see
-   [docs/license-guide.md](docs/license-guide.md).
-2. **Final domain and namespace.** `rights-layer.org` is a candidate only;
-   all namespace URIs in the draft are placeholders.
+1. **License.** Decided (2026-07-12): CC BY 4.0 for specification text,
+   CC0 1.0 for machine-readable artifacts and examples; see
+   [LICENSE.md](LICENSE.md) and [docs/license-guide.md](docs/license-guide.md).
+2. **Namespace dereferencing.** The project domain `rights-layer.org` is
+   registered and the namespace URI `https://rights-layer.org/ns/v0` is
+   final; serving dereferenceable term documentation and the JSON-LD
+   context at that URI is pending.
 3. **Governance maturation.** Maintainer succession, a fuller code of
    conduct, and possibly a technical steering structure as the community
    grows.

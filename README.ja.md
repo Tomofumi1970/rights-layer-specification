@@ -71,8 +71,8 @@ Documents 表を参照してください。中心となるのは次の4つです
 
 ## ステータスとライセンス
 
-本仕様はドラフトです。名前空間 URI `https://rights-layer.org/ns/v0` は
-ドメイン確定までの仮のものです。
+本仕様はドラフトです。プロジェクトドメインは `rights-layer.org` であり、
+名前空間 URI `https://rights-layer.org/ns/v0` は確定済みです。
 
 ライセンスは、仕様書本文が **CC BY 4.0**、JSON Schema・JSON-LD Context・
 サンプルが **CC0 1.0**（パブリックドメイン提供）です。
