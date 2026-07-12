@@ -141,3 +141,49 @@ appropriate Actions, Eligibilities, and Sources (e.g., the instrument of
 appointment as a Source). Whether representation enters the **core model**
 is an open roadmap item (see [ROADMAP.md](ROADMAP.md)) and will be resolved
 through the RFC Process.
+
+## Is Rights Layer a DRM (digital rights management) system?
+
+No. DRM systems **enforce** restrictions technically — they control copying,
+playback, or access. Rights Layer **describes** rights: what exists, on what
+basis, with which requirements, and what has happened (Principle P7). A
+Rights Layer expression never blocks anything. Enforcement, if any, is the
+business of the systems that consume expressions, and nothing in the
+specification requires or assumes it.
+
+## Can Rights Layer describe AI-training permissions?
+
+Yes, with the same model as everything else. A dataset licence is a Right
+grounded in a contract Source; `train-model`, `evaluate`, or `redistribute`
+are Actions; conditions like "the use is non-commercial research" are
+Eligibilities, each answered by a verifiable Boolean Response from an
+identifiable issuer (e.g., the dataset publisher). What Rights Layer does
+**not** do is decide whether the requirement is met — evaluation always
+happens outside the layer (NR-15).
+
+## Is it ready for production use?
+
+The specification is a **v0.1 draft**: the model is complete, validated, and
+stable enough to prototype against, but normative details may change until
+v1.0 (see [ROADMAP.md](ROADMAP.md)). Breaking changes go through the public
+[RFC Process](docs/rfc-process.md) and are recorded in the
+[Changelog](CHANGELOG.md). From v1.0, backward compatibility is guaranteed
+under semantic versioning.
+
+## How do I validate a Rights Layer document?
+
+With any JSON Schema draft 2020-12 validator against
+[`schema/rights-layer.schema.json`](schema/rights-layer.schema.json) — for
+example `check-jsonschema --schemafile schema/rights-layer.schema.json
+your-document.json`. Cross-entity semantic rules (the Decision all-`true`
+rule, Response one-to-one binding) are defined in the
+[Data Model](docs/data-model.md) and are the target of the planned reference
+validator (see [ROADMAP.md](ROADMAP.md)).
+
+## Are there SDKs?
+
+Not yet — Python, TypeScript, Rust, Java, and Go SDKs are planned (see
+[ROADMAP.md](ROADMAP.md)), and contributions are welcome. The specification
+is deliberately usable without any SDK: documents are plain JSON and the
+schema is CC0, so any language's standard JSON tooling is enough to produce
+and consume conforming expressions.

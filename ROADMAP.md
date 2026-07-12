@@ -23,13 +23,21 @@ All normative changes along the way go through the
   domain-specific vocabulary (Actions, Eligibility requirement
   vocabularies, extension properties) without changing core semantics
   (Principle P10).
+- Prototype a **validator CLI** (beyond generic JSON Schema tooling:
+  cross-entity semantic checks such as the Decision all-`true` rule and
+  Response 1:1 binding).
 - Resolve the highest-priority ambiguities found in v0.1.
 
-## Phase 3 — v0.3: Conformance and additional profiles
+## Phase 3 — v0.5: Conformance, validator, first SDKs
 
 - Define what it means to conform to the specification and publish a
   **conformance test suite** (technology-neutral: test expressions and
   expected interpretations, not a product).
+- Release the **reference validator** (hosted and CLI) built on the
+  conformance suite.
+- First **SDKs**: Python and TypeScript, with Rust, Java, and Go to follow
+  as community capacity allows. SDKs are conveniences, never requirements:
+  conformance remains defined over documents only (Principle P1).
 - Publish additional **use-case profiles** for further domains, developed
   with practitioners in those domains.
 

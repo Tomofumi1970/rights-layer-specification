@@ -4,9 +4,29 @@
 
 Thank you for your interest in contributing. The Rights Layer Specification
 is an open public standard — not a product, a library, or a service — and it
-is developed in public. Everyone is welcome to contribute under the rules
-below. Governance and decision-making are described in
+is developed in public. You do not need to be a standards expert to help:
+domain knowledge, implementation experience, careful reading, and fresh eyes
+are all valuable. Governance and decision-making are described in
 [GOVERNANCE.md](GOVERNANCE.md).
+
+## Good first contributions
+
+- **Try the Quick Start** in the [README](README.md) and report anything
+  confusing, broken, or slower than five minutes — friction reports from
+  newcomers are among the most useful issues we receive.
+- **Express a right from your own domain** as a JSON document, validate it
+  against the schema, and tell us where the model fit well and where it
+  strained. This is exactly the evidence the draft needs.
+- **Review one document** ([Terminology](docs/terminology.md) is a good
+  start) against your domain's reality and flag anything a practitioner
+  would read differently.
+- **Propose a use-case profile** for your industry — an Action vocabulary
+  and typical Eligibilities. No RFC needed to start the conversation; open
+  a discussion.
+- **Improve translations.** The README exists in English and Japanese;
+  corrections and further languages are welcome.
+
+None of these require permission — open an issue or discussion and start.
 
 ## Ways to contribute
 
